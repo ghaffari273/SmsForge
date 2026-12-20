@@ -19,6 +19,7 @@ Gateways are implemented under `src/Getways/`.
 | IPPanel | `ippanel` |
 | SMS.ir | `smsir` |
 | Payamresan | `payamresan` |
+| Faraz SMS | `farazsms` |
 
 ## Requirements
 
@@ -61,6 +62,17 @@ Elanak::send($messages)
     ->dispatch();
 ```
 
+Faraz SMS uses the same fluent call. Pass the API key to `api()` and the sending line number to `from()`:
+
+```php
+Elanak::send($messages)
+    ->via('farazsms')
+    ->api($api)
+    ->from($sender)
+    ->to('09120000000')
+    ->dispatch();
+```
+
 ### Send a pattern/template message
 
 Melipayamak:
@@ -86,6 +98,18 @@ Elanak::send($messages)
     ->dispatch();
 ```
 
+Faraz SMS authenticates with an API key (`Api-Key` header). Pass the key to `api()` and the line number to `from()`. Pattern values are sent as named attributes:
+
+```php
+Elanak::send($messages)
+    ->to($to)
+    ->via('farazsms')
+    ->api($api)
+    ->from($sender)
+    ->pattern($patternCode, ['var1' => $value])
+    ->dispatch();
+```
+
 ### Switch provider
 
 Change the argument passed to `via()`:
@@ -96,6 +120,7 @@ Change the argument passed to `via()`:
 ->via('ippanel')
 ->via('payamresan')
 ->via('smsir')
+->via('farazsms')
 ```
 
 ## Contributing
