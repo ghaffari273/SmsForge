@@ -10,10 +10,21 @@
         }
     ],
     "minimum-stability": "dev",
-    "require": {},
+    "prefer-stable": true,
+    "require": {
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
     "autoload": {
         "psr-4": {
             "Morpheusadam\\Elanak\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Morpheusadam\\Elanak\\Tests\\": "src/Tests/"
         }
     },
     "extra": {

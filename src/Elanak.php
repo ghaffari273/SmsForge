@@ -2,6 +2,7 @@
 
 namespace Morpheusadam\Elanak;
 
+use Morpheusadam\Elanak\Getways\Farazsms;
 use Morpheusadam\Elanak\Getways\Ippanel;
 use Morpheusadam\Elanak\Getways\Kavenegar;
 use Morpheusadam\Elanak\Getways\Melipayamak;
@@ -123,6 +124,8 @@ class Elanak
                 return new Ippanel($this->api, $this->sender);
             case 'kavenegar':
                 return new Kavenegar($this->api, $this->sender);
+            case 'farazsms':
+                return new Farazsms($this->api, $this->sender);
         }
     }
 

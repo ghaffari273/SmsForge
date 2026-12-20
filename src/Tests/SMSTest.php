@@ -2,8 +2,8 @@
 
 namespace Morpheusadam\Elanak\Tests;
 
+use Morpheusadam\Elanak\Elanak;
 use PHPUnit\Framework\TestCase;
-use Morpheusadam\Elanak\sms;
 
 class SMSTest extends TestCase
 {
@@ -12,24 +12,29 @@ class SMSTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->sms = new sms();
+        $this->sms = new Elanak();
     }
 
     public function testSendSMS()
     {
-        // TODO: Add your mock objects and assertions here
-        $this->assertNotNull($this->sms->sendSMS('Test message'));
+        $this->assertSame($this->sms, $this->sms->send('Test message'));
     }
 
     public function testSendSMSPattern()
     {
-        // TODO: Add your mock objects and assertions here
-        $this->assertNotNull($this->sms->sendSMSPattern('Test message', '09185312051', 'TestPattern', 'TestValue'));
+        $this->assertSame($this->sms, $this->sms->pattern('TestPattern', ['var1' => 'TestValue']));
     }
 
     public function testDispatchSMS()
     {
-        // TODO: Add your mock objects and assertions here
-        $this->assertNotNull($this->sms->dispatchSMS('Test message', '09185312051', 'TestProvider', 'TestSender', 'TestAPI', 'TestPatternCode', 'TestValue'));
+        $configured = $this->sms
+            ->send('Test message')
+            ->to('09185312051')
+            ->via('farazsms')
+            ->from('30001234567890')
+            ->api('TestAPI')
+            ->pattern('TestPatternCode', ['var1' => 'TestValue']);
+
+        $this->assertSame($this->sms, $configured);
     }
 }
